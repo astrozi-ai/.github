@@ -25,6 +25,15 @@ describe("public-surface rules", () => {
     expect(rulesOf("bun.lock", digest)).toEqual([]);
   });
 
+  test("the tree digest in an exported package's source.json, and nowhere else", () => {
+    const digest = "cd".repeat(32);
+    expect(rulesOf("packages/bazi/source.json", digest)).toEqual([]);
+    expect(rulesOf("packages/bazi/src/source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("apps/x/packages/bazi/source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("packages/bazi/source.json.bak", digest)).toContain("digest-shape");
+  });
+
   test("birth date-times only inside synthetic fixtures", () => {
     const when = j("19", "90-05-17 ", "08:45");
     expect(rulesOf("src/a.ts", when)).toContain("birth-datetime");
