@@ -1,6 +1,6 @@
 // Each rule must catch its violation and leave the allowed case alone.
 // Violating strings are assembled at run time so this file stays clean itself.
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { scanPath, scanText } from "./rules";
 import { scanRepository } from "./check";
 
