@@ -1,6 +1,6 @@
 // Each rule must catch its violation and leave the allowed case alone.
 // Violating strings are assembled at run time so this file stays clean itself.
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { scanPath, scanText } from "./rules";
 import { scanRepository } from "./check";
 
@@ -23,6 +23,15 @@ describe("public-surface rules", () => {
     expect(rulesOf("src/a.ts", digest)).toContain("digest-shape");
     expect(rulesOf("src/chart.golden.json", digest)).toEqual([]);
     expect(rulesOf("bun.lock", digest)).toEqual([]);
+  });
+
+  test("the tree digest in an exported package's source.json, and nowhere else", () => {
+    const digest = "cd".repeat(32);
+    expect(rulesOf("packages/bazi/source.json", digest)).toEqual([]);
+    expect(rulesOf("packages/bazi/src/source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("apps/x/packages/bazi/source.json", digest)).toContain("digest-shape");
+    expect(rulesOf("packages/bazi/source.json.bak", digest)).toContain("digest-shape");
   });
 
   test("birth date-times only inside synthetic fixtures", () => {

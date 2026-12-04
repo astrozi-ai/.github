@@ -33,6 +33,8 @@ export const ALLOWED_GITHUB_OWNERS = new Set([
 const isLockfile = (path: string) => path === "bun.lock" || path.endsWith("/bun.lock");
 const isSyntheticFixture = (path: string) => path.includes("/fixtures/synthetic/");
 const isGolden = (path: string) => path.endsWith(".golden.json");
+/** packages/<dir>/source.json ties an exported package to its source commit by a tree digest. */
+const isExportSourceRecord = (path: string) => /^packages\/[^/]+\/source\.json$/.test(path);
 
 export const RULES: Rule[] = [
   {
@@ -48,9 +50,9 @@ export const RULES: Rule[] = [
   },
   {
     id: "digest-shape",
-    reason: "a bare sha256 digest usually pins a private artifact or export; golden and lock files are exempt",
+    reason: "a bare sha256 digest usually pins a private artifact or export; golden, lock and export source records are exempt",
     pattern: /\b[a-f0-9]{64}\b/g,
-    allowIn: (path) => isLockfile(path) || isGolden(path) || isSyntheticFixture(path),
+    allowIn: (path) => isLockfile(path) || isGolden(path) || isSyntheticFixture(path) || isExportSourceRecord(path),
   },
   {
     id: "birth-datetime",
