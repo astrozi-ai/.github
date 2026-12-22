@@ -23,6 +23,8 @@ describe("public-surface rules", () => {
     expect(rulesOf("src/a.ts", digest)).toContain("digest-shape");
     expect(rulesOf("src/chart.golden.json", digest)).toEqual([]);
     expect(rulesOf("bun.lock", digest)).toEqual([]);
+    expect(rulesOf("apps/playground/nsh.lock", digest)).toEqual([]);
+    expect(rulesOf("nsh.lock.bak", digest)).toContain("digest-shape");
   });
 
   test("the tree digest in an exported package's source.json, and nowhere else", () => {
