@@ -30,7 +30,8 @@ export const ALLOWED_GITHUB_OWNERS = new Set([
   "actions",
 ]);
 
-const isLockfile = (path: string) => path === "bun.lock" || path.endsWith("/bun.lock");
+/** Package-manager lockfiles: Bun's, and NSH's, which pins each nshm by its (SHA-256) git commit. */
+const isLockfile = (path: string) => /(?:^|\/)(?:bun|nsh)\.lock$/.test(path);
 const isSyntheticFixture = (path: string) => path.includes("/fixtures/synthetic/");
 const isGolden = (path: string) => path.endsWith(".golden.json");
 /** packages/<dir>/source.json ties an exported package to its source commit by a tree digest. */
